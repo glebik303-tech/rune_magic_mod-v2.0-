@@ -13,10 +13,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - name: Unpack
+      - name: Arrange files
         run: |
-          ls -R
-          unzip -o "$(find . -iname '*.zip' | head -n 1)" -d mod
+          JAVA=mod/src/main/java/com/runemagic
+          RES=mod/src/main/resources
+          mkdir -p $JAVA $RES/META-INF $RES/assets/runemagic/lang $RES/assets/runemagic/textures/entity
+          cp build.gradle settings.gradle gradle.properties mod/
+          cp *.java $JAVA/
+          cp mods.toml $RES/META-INF/
+          cp pack.mcmeta $RES/
+          cp en_us.json ru_ru.json $RES/assets/runemagic/lang/
+          cp white.png $RES/assets/runemagic/textures/entity/
+          ls -R mod
       - run: gradle build --no-daemon --stacktrace
         working-directory: mod
       - uses: actions/upload-artifact@v4
